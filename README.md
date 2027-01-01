@@ -2,7 +2,7 @@
 
 > An extension that accomplishes your Discord tasks quickly, easily, and for free.
 
-[🌐 Live page / صفحة المشروع](https://lnmxapp.com/w/questro) · [⬇️ Download / تحميل](https://lnmxapp.com/files/QuestRo-2-9-3-3.zip)
+[🌐 Live page / صفحة المشروع](https://lnmxapp.com/w/questro) · [⬇️ Download / تحميل](https://github.com/TRY-vs/QuestRo/archive/refs/heads/main.zip)
 
 **Version:** 2.9.3  
 **Language:** JavaScript HTML CSS Python JSON  
