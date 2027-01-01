@@ -1,0 +1,247 @@
+/* AI NOTE: on every change bump "version" in manifest.json and name the zip QUESTRO-vX_Y_Z.zip (see AI_NOTES.md). */
+#qro-ui{--bg:#000;--s:#0d0f12;--line:#22262e;--tx:#e6e9ef;--dim:#7d8594;--kw:#b794ff;--str:#8ee6a8;--num:#ffb86b;--mono:ui-monospace,"JetBrains Mono",Menlo,Consolas,"Noto Sans Arabic",monospace;font:14px/1.6 system-ui,sans-serif;color:var(--tx);-webkit-tap-highlight-color:transparent}
+#qro-ui *{box-sizing:border-box}
+#qro-ui [hidden]{display:none!important}
+#qro-ui section,#qro-ui button.qro-fab{position:fixed;z-index:2147483646;right:8px;top:calc(8px + env(safe-area-inset-top,0px))}
+#qro-ui section{top:calc(64px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;width:min(340px,calc(100vw - 16px));max-height:min(560px,76vh);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px #000c;overflow:hidden}
+#qro-ui header{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--s);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#qro-ui header strong{flex:1;letter-spacing:.14em}
+#qro-ui .qro-grip{width:10px;height:16px;background:radial-gradient(var(--dim) 1.3px,transparent 1.6px) 0 0/5px 5px}
+#qro-ui button,#qro-ui a{min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--s);color:var(--tx);font:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+#qro-ui button:hover,#qro-ui a:hover{border-color:var(--kw)}
+#qro-ui button[disabled]{opacity:.5}
+#qro-ui :focus-visible{outline:2px solid var(--kw);outline-offset:-2px}
+#qro-ui button.qro-x{min-height:30px;width:30px;padding:0;border:0;background:none;color:var(--dim)}
+#qro-ui nav{display:flex;border-bottom:1px solid var(--line);background:var(--s)}
+#qro-ui nav button{border:0;border-radius:0;border-inline-end:1px solid var(--line);border-top:2px solid transparent;color:var(--dim)}
+#qro-ui nav button[aria-selected=true]{background:var(--bg);color:var(--tx);border-top-color:var(--kw)}
+#qro-ui .qro-body{display:flex;flex-direction:column;gap:10px;padding:12px;overflow:auto;overscroll-behavior:contain;min-height:0}
+#qro-ui .qro-body>*{flex-shrink:0}
+#qro-ui p,#qro-ui h3{margin:0;text-align:center}
+#qro-ui .qro-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#qro-ui .qro-label{color:var(--dim)}
+#qro-ui .qro-seg{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px;background:var(--s)}
+#qro-ui .qro-seg button{min-height:30px;border:0;background:none;color:var(--dim)}
+#qro-ui .qro-seg button.qro-on{background:#1d1a2b;color:var(--kw)}
+#qro-ui footer{display:flex;justify-content:space-between;padding:3px 12px;border-top:1px solid var(--line);background:var(--s);font-size:11px;color:var(--dim)}
+#qro-ui .qro-state::before{content:"● ";color:var(--num)}
+#qro-ui .qro-state[data-ok=true]::before{color:var(--str)}
+#qro-ui .qro-clock{direction:ltr}
+#qro-ui .qro-toast{position:absolute;inset-inline:0;bottom:28px;text-align:center;color:var(--str);pointer-events:none}
+#qro-ui button.qro-fab{width:46px;height:46px;padding:0;border-radius:12px;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#qro-ui .qro-fab img{width:28px;height:28px;border-radius:6px;pointer-events:none}
+#qro-ui button.qro-fab:not([data-gate=ok])::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#ff5c6c}
+#qro-ui .qro-drag{border-color:var(--kw);box-shadow:0 0 0 3px #b794ff55;cursor:grabbing;opacity:.9}
+#qro-ui .qro-avatar{width:72px;height:72px;border-radius:12px;align-self:center;border:1px solid var(--line)}
+#qro-ui .qro-dev-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#qro-ui .qro-note{font-size:11px;color:var(--dim)}
+#qro-ui .qro-gate{display:flex;flex-direction:column;gap:10px}
+#qro-ui .qro-gate-icon{font-size:30px;text-align:center}
+#qro-ui .qro-gate-status{color:var(--num)}
+#qro-ui a.qro-main{background:var(--kw);border-color:var(--kw);color:#000;font-weight:700}
+
+/* Discord quest widget, mounted inside the panel */
+#qro-ui .qro-widget-slot{display:flex;flex-direction:column;width:100%;direction:ltr}
+#qro-ui .qro-widget-slot .QUESTRO-widget{
+  position:static!important;
+  inset:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  background:transparent!important;
+  border:none!important;
+  box-shadow:none!important;
+  border-radius:12px!important;
+  direction:ltr;
+  padding:0!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-widget:before,
+#qro-ui .qro-widget-slot .QUESTRO-settings,
+#qro-ui .qro-widget-slot .QUESTRO-info,
+#qro-ui .qro-widget-slot .QUESTRO-credit,
+#qro-ui .qro-widget-slot .QUESTRO-pill-logo,
+#qro-ui .qro-widget-slot .QUESTRO-pill-title,
+#qro-ui .qro-widget-slot .QUESTRO-license-card,
+#qro-ui .qro-widget-slot .QUESTRO-enroll-btn{display:none!important}
+
+#qro-ui .qro-widget-slot .QUESTRO-header{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  padding:2px 0 8px!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-toggle{
+  width:100%!important;
+  min-height:32px!important;
+  padding:4px 10px!important;
+  background:#1f2230!important;
+  border:1px solid #2e3242!important;
+  border-radius:10px!important;
+  justify-content:center!important;
+  font-size:12px!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-pill-meta{
+  color:#a8b0c8!important;
+  font-weight:600!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions{
+  display:grid!important;
+  grid-template-columns:1fr 1fr 1fr auto!important;
+  gap:6px!important;
+  width:100%!important;
+  align-items:center!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-accept-all,
+#qro-ui .qro-widget-slot .QUESTRO-claim-all,
+#qro-ui .qro-widget-slot .QUESTRO-pause{
+  min-height:38px!important;
+  padding:0 8px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  border-radius:10px!important;
+  gap:5px!important;
+  white-space:nowrap!important;
+  border:1px solid transparent!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-accept-all{
+  background:rgba(99,102,241,.18)!important;
+  color:#a5b4fc!important;
+  border-color:rgba(99,102,241,.35)!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-claim-all{
+  background:rgba(34,197,94,.16)!important;
+  color:#86efac!important;
+  border-color:rgba(34,197,94,.35)!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-pause{
+  background:rgba(245,158,11,.16)!important;
+  color:#fcd34d!important;
+  border-color:rgba(245,158,11,.35)!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-pause.is-paused{
+  background:rgba(34,197,94,.2)!important;
+  color:#86efac!important;
+  border-color:rgba(34,197,94,.45)!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-refresh{
+  min-width:38px!important;
+  min-height:38px!important;
+  width:38px!important;
+  height:38px!important;
+  padding:0!important;
+  border-radius:10px!important;
+  background:#232635!important;
+  border:1px solid #32364a!important;
+  color:#d1d5db!important;
+  font-size:16px!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-details{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:8px!important;
+  padding:0!important;
+}
+#qro-ui .qro-widget-slot .QUESTRO-controls{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:6px!important;
+}
+
+html[data-questro-gate]:not([data-questro-gate=ok]) .QUESTRO-widget{display:none!important}
+#qro-ui .qro-widget-slot .qp-controls-row>.qp-mode-seg:empty{display:none!important}
+#qro-ui .qro-widget-slot .qp-controls-row>.qp-mode-seg{flex:1 1 100%!important}
+#qro-ui .qro-widget-slot .qp-controls-row .qp-seg-btn{width:100%!important}
+
+/* quests tab: tidy widget (no license block, no collapse toggle) */
+#qro-ui .qro-widget-slot .QUESTRO-toggle,
+#qro-ui .qro-widget-slot .qp-top-section{display:none!important}
+#qro-ui .qro-widget-slot .QUESTRO-header{padding:0 0 10px!important}
+#qro-ui .qro-widget-slot .QUESTRO-details{gap:10px!important}
+#qro-ui .qro-widget-slot .qp-lower-section{border-top:0!important;padding-top:0!important;margin-top:0!important;gap:10px!important}
+#qro-ui .qro-widget-slot .qp-enroll-btn{min-height:46px!important;font-size:14px!important;font-weight:600!important}
+#qro-ui .qro-widget-slot .QUESTRO-summary{justify-content:center!important;flex-wrap:wrap!important}
+#qro-ui .qro-widget-slot .qp-lower-section>div[style*="949ba4"]{text-align:center;padding:4px 0}
+
+/* code-black skin for the widget */
+#qro-ui .qro-widget-slot .QUESTRO-accept-all{background:#0d0f12!important;color:#b794ff!important;border:1px solid #22262e!important;border-radius:6px!important;font-family:var(--mono)!important}
+#qro-ui .qro-widget-slot .QUESTRO-claim-all{background:#0d0f12!important;color:#8ee6a8!important;border:1px solid #22262e!important;border-radius:6px!important;font-family:var(--mono)!important}
+#qro-ui .qro-widget-slot .QUESTRO-pause{background:#0d0f12!important;color:#ffb86b!important;border:1px solid #22262e!important;border-radius:6px!important;font-family:var(--mono)!important}
+#qro-ui .qro-widget-slot .QUESTRO-refresh,#qro-ui .qro-widget-slot .qp-enroll-btn{background:#0d0f12!important;border:1px solid #22262e!important;border-radius:6px!important;color:#e6e9ef!important;font-family:var(--mono)!important}
+#qro-ui header strong,#qro-ui .qro-clock,#qro-ui .qro-note{font-family:var(--mono)}
+.QUESTRO-widget:not(#qro-ui .QUESTRO-widget){display:none!important}
+
+/* v2.3 tidy layout: quests first */
+#qro-ui section{width:min(360px,calc(100vw - 16px));max-height:80vh;max-height:80dvh}
+#qro-ui header strong{flex:1;text-align:start}
+#qro-ui header button{min-height:30px;min-width:32px;padding:0 8px}
+#qro-ui button.qro-dev[aria-pressed=true]{border-color:var(--kw);color:var(--kw)}
+#qro-ui .qro-state{width:8px;height:8px;border-radius:50%;background:var(--num)}
+#qro-ui .qro-state[data-ok=true]{background:var(--str)}
+#qro-ui .qro-state::before{content:none}
+#qro-ui .qro-body{gap:8px;padding:10px}
+#qro-ui .qro-mode .qro-seg button{flex:1}
+#qro-ui .qro-widget-slot .QUESTRO-header{padding:0!important;gap:8px!important}
+#qro-ui .qro-widget-slot .QUESTRO-details{gap:8px!important}
+#qro-ui .qro-widget-slot .qp-mode-seg:empty,#qro-ui .qro-widget-slot .qp-mode-seg:has(#qp-enroll-all),#qro-ui .qro-widget-slot .qp-controls-row:not(:has(#qp-alwaysawake)){display:none!important}
+#qro-ui .qro-widget-slot .qp-controls-row{display:flex!important;margin:0!important}
+#qro-ui .qro-widget-slot .QUESTRO-summary{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;gap:6px!important;margin:0!important}
+#qro-ui .qro-widget-slot .qp-stat{display:flex!important;flex-direction:column!important;align-items:center!important;padding:6px 2px!important;border:1px solid #22262e!important;border-radius:6px!important;background:#0d0f12!important;font-size:18px!important}
+#qro-ui .qro-widget-slot .qp-stat-label{font-size:11px!important;color:#7d8594!important}
+#qro-ui .qro-widget-slot .QUESTRO-list{max-height:none!important;overflow:visible!important;gap:8px!important;margin:0!important;padding:0!important}
+#qro-ui .qro-widget-slot .QUESTRO-list>*{background:#0d0f12!important;border:1px solid #22262e!important;border-radius:8px!important;padding:10px!important}
+#qro-ui .qro-widget-slot .QUESTRO-details>div:not([class]){text-align:center;padding:28px 8px!important;border:1px dashed #22262e;border-radius:8px}
+#qro-ui .qro-widget-slot .QUESTRO-details,#qro-ui .qro-widget-slot .qp-lower-section,#qro-ui .qro-widget-slot .QUESTRO-summary,#qro-ui .qro-widget-slot .QUESTRO-list,#qro-ui .qro-widget-slot .QUESTRO-list>*,#qro-ui .qro-widget-slot .qp-stat{opacity:1!important}
+#qro-ui .qro-widget-slot .qp-stat,#qro-ui .qro-widget-slot .QUESTRO-list>*{color:#e6e9ef!important}
+#qro-ui .qro-widget-slot .qp-stat-label{color:#9aa2b1!important}
+#qro-ui .qro-widget-slot .QUESTRO-details{margin-top:8px!important}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions{grid-template-columns:1fr 1.3fr 1fr auto!important}
+#qro-ui .qro-toast:not(:empty){bottom:8px;inset-inline:8px;padding:8px 10px;background:#0d0f12;border:1px solid #8ee6a8;border-radius:8px}
+
+/* v2.5 */
+#qro-ui section{border-radius:18px;border-color:#2a2f3a}
+#qro-ui header{padding:10px 12px;background:linear-gradient(90deg,#17122a,#0d0f12 65%)}
+#qro-ui header button{width:34px;min-width:34px;min-height:34px;padding:0;border-radius:10px}
+#qro-ui button.qro-dev{overflow:hidden;border-radius:50%}
+#qro-ui .qro-dev img{width:100%;height:100%;object-fit:cover}
+#qro-ui .qro-body{padding:12px;gap:10px}
+#qro-ui .qro-mode .qro-seg{border-radius:12px}
+#qro-ui .qro-mode .qro-seg button{min-height:36px;border-radius:9px}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions{grid-template-columns:1fr 1fr 48px!important;gap:8px!important}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions>button{min-height:42px!important;border-radius:12px!important;font-size:13px!important}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions>.QUESTRO-accept-all{grid-column:1/-1!important;min-height:52px!important;font-size:17px!important;background:#b794ff!important;color:#000!important;border-color:#b794ff!important}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions svg{flex-shrink:0}
+#qro-ui .qro-widget-slot .QUESTRO-accept-all svg{display:none!important}
+#qro-ui .qro-widget-slot .qp-stat,#qro-ui .qro-widget-slot .QUESTRO-list>*{border-radius:12px!important}
+#qro-ui div.qro-toast{position:fixed;z-index:2147483647;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;text-align:center;color:#e6e9ef;pointer-events:none}
+#qro-ui div.qro-toast:empty{display:none}
+#qro-ui div.qro-toast:not(:empty){padding:12px 14px;background:#000;border:1px solid #8ee6a8;border-radius:14px;box-shadow:0 8px 30px #000a}
+#qro-ui .qro-widget-slot .QUESTRO-header-actions>button{font-family:system-ui,sans-serif!important}
+#qro-ui .qro-view{display:flex;flex-direction:column;gap:10px}
+#qro-ui .qro-widget-slot:empty::after{content:attr(data-empty);direction:rtl;text-align:center;color:#9aa2b1;padding:24px 10px;border:1px dashed #22262e;border-radius:12px}
+#qro-ui .qro-widget-slot:empty::after{unicode-bidi:plaintext}
+#qro-ui .qro-avatar{width:84px;height:84px;border-radius:50%;border:2px solid var(--kw);box-shadow:0 0 0 5px #b794ff22}
+#qro-ui .qro-view h3{font:700 18px var(--mono);letter-spacing:.14em}
+#qro-ui .qro-dev-links a{flex-direction:column;gap:6px;min-height:72px;border-radius:14px;background:#0d0f12}
+#qro-ui .qro-dev-links a:nth-child(1){color:#8ea1ff}
+#qro-ui .qro-dev-links a:nth-child(2){color:#e6e9ef}
+#qro-ui .qro-dev-links a:nth-child(3){color:var(--str)}
+#qro-ui .qro-dev-links a:nth-child(4){color:var(--num)}
+#qro-ui .qro-dev-links span{font-size:12px;color:var(--tx)}
+#qro-ui .qro-dev-links img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+
+/* icons: Font Awesome Free (CC BY 4.0) */
+#qro-ui .qro-widget-slot .QUESTRO-accept-all::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3Cpath%20d%3D%22M91.2%2036.9c-12.4-6.8-27.4-6.5-39.6%20.7S32%2057.9%2032%2072l0%20368c0%2014.1%207.5%2027.2%2019.6%2034.4s27.2%207.5%2039.6%20.7l336-184c12.8-7%2020.8-20.5%2020.8-35.1s-8-28.1-20.8-35.1l-336-184z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .QUESTRO-claim-all::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cpath%20d%3D%22M321.5%2068.8C329.1%2055.9%20342.9%2048%20357.8%2048l2.2%200c22.1%200%2040%2017.9%2040%2040s-17.9%2040-40%2040l-73.3%200%2034.8-59.2zm-131%200l34.8%2059.2-73.3%200c-22.1%200-40-17.9-40-40s17.9-40%2040-40l2.2%200c14.9%200%2028.8%207.9%2036.3%2020.8zm89.6-24.3l-24.1%2041-24.1-41C215.7%2016.9%20186.1%200%20154.2%200L152%200c-48.6%200-88%2039.4-88%2088%200%2014.4%203.5%2028%209.6%2040L32%20128c-17.7%200-32%2014.3-32%2032l0%2032c0%2017.7%2014.3%2032%2032%2032l448%200c17.7%200%2032-14.3%2032-32l0-32c0-17.7-14.3-32-32-32l-41.6%200c6.1-12%209.6-25.6%209.6-40%200-48.6-39.4-88-88-88l-2.2%200c-31.9%200-61.5%2016.9-77.7%2044.4zM480%20272l-200%200%200%20208%20136%200c35.3%200%2064-28.7%2064-64l0-144zm-248%200l-200%200%200%20144c0%2035.3%2028.7%2064%2064%2064l136%200%200-208z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .QUESTRO-pause::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3Cpath%20d%3D%22M48%2032C21.5%2032%200%2053.5%200%2080L0%20432c0%2026.5%2021.5%2048%2048%2048l64%200c26.5%200%2048-21.5%2048-48l0-352c0-26.5-21.5-48-48-48L48%2032zm224%200c-26.5%200-48%2021.5-48%2048l0%20352c0%2026.5%2021.5%2048%2048%2048l64%200c26.5%200%2048-21.5%2048-48l0-352c0-26.5-21.5-48-48-48l-64%200z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .QUESTRO-pause.is-paused::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20576%20512%22%3E%3Cpath%20d%3D%22M371.7%2043.1C360.1%2032%20343%2028.9%20328.3%2035.2S304%2056%20304%2072l0%20136.3-172.3-165.1C120.1%2032%20103%2028.9%2088.3%2035.2S64%2056%2064%2072l0%20368c0%2016%209.6%2030.5%2024.3%2036.8s31.8%203.2%2043.4-7.9L304%20303.7%20304%20440c0%2016%209.6%2030.5%2024.3%2036.8s31.8%203.2%2043.4-7.9l192-184c7.9-7.5%2012.3-18%2012.3-28.9s-4.5-21.3-12.3-28.9l-192-184z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .qp-stat::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cpath%20d%3D%22M133.8%2036.3c10.9%207.6%2013.5%2022.6%205.9%2033.4l-56%2080c-4.1%205.8-10.5%209.5-17.6%2010.1S52%20158%2047%20153L7%20113C-2.3%20103.6-2.3%2088.4%207%2079S31.6%2069.7%2041%2079l19.8%2019.8%2039.6-56.6c7.6-10.9%2022.6-13.5%2033.4-5.9zm0%20160c10.9%207.6%2013.5%2022.6%205.9%2033.4l-56%2080c-4.1%205.8-10.5%209.5-17.6%2010.1S52%20318%2047%20313L7%20273c-9.4-9.4-9.4-24.6%200-33.9s24.6-9.4%2033.9%200l19.8%2019.8%2039.6-56.6c7.6-10.9%2022.6-13.5%2033.4-5.9zM224%2096c0-17.7%2014.3-32%2032-32l224%200c17.7%200%2032%2014.3%2032%2032s-14.3%2032-32%2032l-224%200c-17.7%200-32-14.3-32-32zm0%20160c0-17.7%2014.3-32%2032-32l224%200c17.7%200%2032%2014.3%2032%2032s-14.3%2032-32%2032l-224%200c-17.7%200-32-14.3-32-32zM160%20416c0-17.7%2014.3-32%2032-32l288%200c17.7%200%2032%2014.3%2032%2032s-14.3%2032-32%2032l-288%200c-17.7%200-32-14.3-32-32zM64%20376a40%2040%200%201%201%200%2080%2040%2040%200%201%201%200-80z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .qp-stat.qp-stat-queued::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20384%20512%22%3E%3Cpath%20d%3D%22M32%200C14.3%200%200%2014.3%200%2032S14.3%2064%2032%2064l0%2011c0%2042.4%2016.9%2083.1%2046.9%20113.1l67.9%2067.9-67.9%2067.9C48.9%20353.9%2032%20394.6%2032%20437l0%2011c-17.7%200-32%2014.3-32%2032s14.3%2032%2032%2032l320%200c17.7%200%2032-14.3%2032-32s-14.3-32-32-32l0-11c0-42.4-16.9-83.1-46.9-113.1l-67.9-67.9%2067.9-67.9c30-30%2046.9-70.7%2046.9-113.1l0-11c17.7%200%2032-14.3%2032-32S369.7%200%20352%200L32%200zM96%2075l0-11%20192%200%200%2011c0%2019-5.6%2037.4-16%2053L112%20128c-10.3-15.6-16-34-16-53zm16%20309c3.5-5.3%207.6-10.3%2012.1-14.9l67.9-67.9%2067.9%2067.9c4.6%204.6%208.6%209.6%2012.2%2014.9L112%20384z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .qp-stat.qp-stat-done::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cpath%20d%3D%22M256%20512a256%20256%200%201%201%200-512%20256%20256%200%201%201%200%20512zM374%20145.7c-10.7-7.8-25.7-5.4-33.5%205.3L221.1%20315.2%20169%20263.1c-9.4-9.4-24.6-9.4-33.9%200s-9.4%2024.6%200%2033.9l72%2072c5%205%2011.8%207.5%2018.8%207s13.4-4.1%2017.5-9.8L379.3%20179.2c7.8-10.7%205.4-25.7-5.3-33.5z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .qp-stat.qp-stat-active::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20448%20512%22%3E%3Cpath%20d%3D%22M338.8-9.9c11.9%208.6%2016.3%2024.2%2010.9%2037.8L271.3%20224%20416%20224c13.5%200%2025.5%208.4%2030.1%2021.1s.7%2026.9-9.6%2035.5l-288%20240c-11.3%209.4-27.4%209.9-39.3%201.3s-16.3-24.2-10.9-37.8L176.7%20288%2032%20288c-13.5%200-25.5-8.4-30.1-21.1s-.7-26.9%209.6-35.5l288-240c11.3-9.4%2027.4-9.9%2039.3-1.3z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .qp-stat.qp-stat-fail::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cpath%20d%3D%22M256%200c14.7%200%2028.2%208.1%2035.2%2021l216%20400c6.7%2012.4%206.4%2027.4-.8%2039.5S486.1%20480%20472%20480L40%20480c-14.1%200-27.2-7.4-34.4-19.5s-7.5-27.1-.8-39.5l216-400c7-12.9%2020.5-21%2035.2-21zm0%20352a32%2032%200%201%200%200%2064%2032%2032%200%201%200%200-64zm0-192c-18.2%200-32.7%2015.5-31.4%2033.7l7.4%20104c.9%2012.5%2011.4%2022.3%2023.9%2022.3%2012.6%200%2023-9.7%2023.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-mode .qro-seg button:first-child::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cpath%20d%3D%22M232.5%205.2c14.9-6.9%2032.1-6.9%2047%200l218.6%20101c8.5%203.9%2013.9%2012.4%2013.9%2021.8s-5.4%2017.9-13.9%2021.8l-218.6%20101c-14.9%206.9-32.1%206.9-47%200L13.9%20149.8C5.4%20145.8%200%20137.3%200%20128s5.4-17.9%2013.9-21.8L232.5%205.2zM48.1%20218.4l164.3%2075.9c27.7%2012.8%2059.6%2012.8%2087.3%200l164.3-75.9%2034.1%2015.8c8.5%203.9%2013.9%2012.4%2013.9%2021.8s-5.4%2017.9-13.9%2021.8l-218.6%20101c-14.9%206.9-32.1%206.9-47%200L13.9%20277.8C5.4%20273.8%200%20265.3%200%20256s5.4-17.9%2013.9-21.8l34.1-15.8zM13.9%20362.2l34.1-15.8%20164.3%2075.9c27.7%2012.8%2059.6%2012.8%2087.3%200l164.3-75.9%2034.1%2015.8c8.5%203.9%2013.9%2012.4%2013.9%2021.8s-5.4%2017.9-13.9%2021.8l-218.6%20101c-14.9%206.9-32.1%206.9-47%200L13.9%20405.8C5.4%20401.8%200%20393.3%200%20384s5.4-17.9%2013.9-21.8z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-mode .qro-seg button:last-child::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cpath%20d%3D%22M418.7%2038c8.3%206%2013.3%2015.7%2013.3%2026l0%2096%2016%200c17.7%200%2032%2014.3%2032%2032s-14.3%2032-32%2032l-96%200c-17.7%200-32-14.3-32-32s14.3-32%2032-32l16%200%200-51.6-5.9%202c-16.8%205.6-34.9-3.5-40.5-20.2s3.5-34.9%2020.2-40.5l48-16c9.8-3.3%2020.5-1.6%2028.8%204.4zM365.1%20430.6l11.7-18c-32.9-9.9-56.8-40.5-56.8-76.6%200-44.2%2035.8-80%2080-80s80%2035.8%2080%2080c0%2022.9-6.6%2045.3-19.1%2064.5l-42.1%2064.9c-9.6%2014.8-29.4%2019.1-44.3%209.4s-19.1-29.4-9.4-44.3zM424%20336a24%2024%200%201%200%20-48%200%2024%2024%200%201%200%2048%200zM150.6%20470.6c-12.5%2012.5-32.8%2012.5-45.3%200l-96-96c-12.5-12.5-12.5-32.8%200-45.3s32.8-12.5%2045.3%200L96%20370.7%2096%2064c0-17.7%2014.3-32%2032-32s32%2014.3%2032%2032l0%20306.7%2041.4-41.4c12.5-12.5%2032.8-12.5%2045.3%200s12.5%2032.8%200%2045.3l-96%2096z%22/%3E%3C/svg%3E")}
+#qro-ui .qro-widget-slot .QUESTRO-accept-all::before,#qro-ui .qro-widget-slot .QUESTRO-claim-all::before,#qro-ui .qro-widget-slot .QUESTRO-pause::before,#qro-ui .qro-widget-slot .QUESTRO-pause.is-paused::before,#qro-ui .qro-widget-slot .qp-stat::before,#qro-ui .qro-widget-slot .qp-stat.qp-stat-queued::before,#qro-ui .qro-widget-slot .qp-stat.qp-stat-done::before,#qro-ui .qro-widget-slot .qp-stat.qp-stat-active::before,#qro-ui .qro-widget-slot .qp-stat.qp-stat-fail::before,#qro-ui .qro-mode .qro-seg button:first-child::before,#qro-ui .qro-mode .qro-seg button:last-child::before{content:""!important;display:inline-block!important;position:static!important;width:15px!important;height:15px!important;flex-shrink:0;margin-inline-end:6px;background:currentColor!important;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#qro-ui .qro-widget-slot .QUESTRO-claim-all svg,#qro-ui .qro-widget-slot .QUESTRO-pause svg{display:none!important}
+#qro-ui .qro-widget-slot .qp-stat::before{margin:0 0 2px!important;width:18px!important;height:18px!important}

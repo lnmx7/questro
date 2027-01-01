@@ -1,0 +1,126 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "all files under ext/ except ext/integrity.json",
+  "files": [
+    {
+      "path": "ext/AI_NOTES.md",
+      "size": 2907,
+      "sha256": "da8be280f2b83942414ebf482a47d33c5043ac9887675bed691b7216737c69fe"
+    },
+    {
+      "path": "ext/assets/dev.png",
+      "size": 18009,
+      "sha256": "8bff3673f507861213c3ccdc36ff0483dfef9d80bd699e344e0a82ff584e2bf9"
+    },
+    {
+      "path": "ext/assets/icons/icon128.png",
+      "size": 13999,
+      "sha256": "11d49babfd612c7e21d7421ecc602c1bf41042910f5802344600e106feaf9cac"
+    },
+    {
+      "path": "ext/assets/icons/icon16.png",
+      "size": 795,
+      "sha256": "7b9cb10e4d421dfb43a84ce556bc9d8cdc5c0672fe7ee44ce00f4a33851ed72a"
+    },
+    {
+      "path": "ext/assets/icons/icon32.png",
+      "size": 2186,
+      "sha256": "31092c0bf6e877c96163a732c1cd1f958679c1474c83134f76b5a5acc3cc2b01"
+    },
+    {
+      "path": "ext/assets/icons/icon48.png",
+      "size": 3703,
+      "sha256": "3d8fae7156a24d03d61ab56d495faae9e3ff211b4dc9666e3b11ec444fb27679"
+    },
+    {
+      "path": "ext/assets/logo.png",
+      "size": 13999,
+      "sha256": "11d49babfd612c7e21d7421ecc602c1bf41042910f5802344600e106feaf9cac"
+    },
+    {
+      "path": "ext/COPYRIGHT.txt",
+      "size": 535,
+      "sha256": "6d7760cf0af552830c4973b8d701c078026ad377082dce1e7112a2c5bba11691"
+    },
+    {
+      "path": "ext/cs.js",
+      "size": 39931,
+      "sha256": "0872bf55631bb2775f7236661b171c22d7002c3c1ae1de06030a27f756fd826a"
+    },
+    {
+      "path": "ext/license-client.js",
+      "size": 29422,
+      "sha256": "fbc763200e1ad82780cec4677f81b84e9a51854defd78d018af0fecc4f6a911f"
+    },
+    {
+      "path": "ext/license-gate.js",
+      "size": 5607,
+      "sha256": "45a8d3881747bf2d258eb12faecf2a08df15b8dbae679ffba1ca128760e7de36"
+    },
+    {
+      "path": "ext/manifest.json",
+      "size": 2601,
+      "sha256": "690d3b0a5da9218b491bcdf3f07e9653fcedb018a0a5a99e87f1b5784e372f02"
+    },
+    {
+      "path": "ext/of.html",
+      "size": 165,
+      "sha256": "73e72c0cb36922230b6986e9a90c5b915918a52633577ff323eee2bf800c52dc"
+    },
+    {
+      "path": "ext/of.js",
+      "size": 18020,
+      "sha256": "e6d44989579851dfe388b5111d73f8c732b64afbc5b68b076786185f786b879a"
+    },
+    {
+      "path": "ext/options.html",
+      "size": 10022,
+      "sha256": "e1d815c3b4f0d3911f3d5b953b8d516abbd6947f21284a535fbc281148fb396b"
+    },
+    {
+      "path": "ext/QUESTRO.css",
+      "size": 32984,
+      "sha256": "a316bf248aea94d80e07eaba195b2b0e9ada10ddda2fd04b3a97a4f96bd8a9d8"
+    },
+    {
+      "path": "ext/QUESTRO.js",
+      "size": 758299,
+      "sha256": "8c34534b1117917766e1e11352c525bd8c45e9c47e4f2ffbdd1c3ac50711e082"
+    },
+    {
+      "path": "ext/rr.json",
+      "size": 939,
+      "sha256": "f64e32deecce9bdf89585751205068bd713b115956895285d1711054ee403bc9"
+    },
+    {
+      "path": "ext/SECURITY.md",
+      "size": 3413,
+      "sha256": "fe6288738e92ffcd43de213e5896ef110b9ba02cebda1a0cb5628a4e96f1c753"
+    },
+    {
+      "path": "ext/sw.js",
+      "size": 29738,
+      "sha256": "90c2b4957a1f4290f81cf6d9182f9cef3a6a547974f60cc0ab6fcab5e894fe69"
+    },
+    {
+      "path": "ext/ui.css",
+      "size": 24196,
+      "sha256": "96dac0b6abff3dc88ed7b2f84483491a95de3d37334a0dba862f7df54d8c7277"
+    },
+    {
+      "path": "ext/ui.js",
+      "size": 74979,
+      "sha256": "fe8d93ff8d1c276b935f3767c97bf7d2e10cc81ccbdc5965dc2f9ffc96432399"
+    },
+    {
+      "path": "ext/news-sw.js",
+      "size": 3200,
+      "sha256": "4c88c4121a04a4ca6c477545dcd8e4a2cbbff640762b1439c8ebef3674e9396f"
+    },
+    {
+      "path": "ext/hook.js",
+      "size": 375,
+      "sha256": "6b89b2a86d126e4ad296e582bdc6eda3feb06f49aff5904ae678c7fe9f8a8dc5"
+    }
+  ]
+}

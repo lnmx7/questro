@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUESTRO — Settings</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f1117;
+    color: #e4e6eb;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#8b5cf6,#22d3ee); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
+  .sub { color: #8a8f98; font-size: 13px; margin-bottom: 24px; }
+  .card {
+    background: #161821;
+    border: 1px solid #262a36;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 { font-size: 15px; margin: 0 0 12px; color: #fff; }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #1f2330;
+  }
+  .row:last-child { border-bottom: none; }
+  .row .label { font-size: 14px; font-weight: 600; }
+  .row .desc { font-size: 12px; color: #8a8f98; margin-top: 2px; }
+  .toggle {
+    position: relative;
+    width: 44px; height: 24px;
+    background: #2a2e3a;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .2s;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: #23a55a; }
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform .2s;
+  }
+  .toggle.on::after { transform: translateX(20px); }
+  select, input[type=range] {
+    background: #2a2e3a;
+    color: #e4e6eb;
+    border: 1px solid #3a3f4d;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  input[type=range] { width: 160px; }
+  .value { font-size: 12px; color: #8a8f98; min-width: 40px; text-align: right; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px;
+    background: #2a2e3a;
+    border: 1px solid #3a3f4d;
+    border-radius: 8px;
+    color: #e4e6eb;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background .15s;
+  }
+  .link-btn:hover { background: #3a3f4d; }
+  .dev {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px;
+    background: #1f2330;
+    border-radius: 10px;
+  }
+  .dev .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg,#8b5cf6,#22d3ee);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #fff; font-size: 18px;
+  }
+  .dev .name { font-size: 16px; font-weight: 700; }
+  .dev .email { font-size: 12px; color: #8a8f98; }
+  .status { font-size: 12px; color: #23a55a; margin-top: 8px; min-height: 16px; }
+  button.save {
+    background: #5865f2; color: #fff; border: none;
+    padding: 10px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    margin-top: 12px;
+  }
+  button.save:hover { background: #4752c4; }
+  .footer { text-align: center; color: #555; font-size: 11px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="logo">L</span> QUESTRO — Settings</h1>
+  <div class="sub">Automate Discord Quests with human-like behavior. By <strong>lnmx</strong>.</div>
+
+  <div class="card">
+    <h2>Developer</h2>
+    <div class="dev">
+      <div class="avatar">L</div>
+      <div>
+        <div class="name">lnmx</div>
+        <div class="email">lnmx@lnmxapp.com</div>
+      </div>
+    </div>
+    <div class="links" style="margin-top:12px;">
+      <a class="link-btn" href="https://discord.com/users/492319598599864322" target="_blank" rel="noopener">Discord</a>
+      <a class="link-btn" href="https://github.com/lnmx7" target="_blank" rel="noopener">GitHub</a>
+      <a class="link-btn" href="https://discord.gg/pXE6AZVscH" target="_blank" rel="noopener">Support</a>
+      <a class="link-btn" href="https://lnmxapp.com" target="_blank" rel="noopener">lnmxapp.com</a>
+      <a class="link-btn" href="mailto:lnmx@lnmxapp.com">Email</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Automation</h2>
+    <div class="row">
+      <div><div class="label">Auto-accept Quests</div><div class="desc">Automatically enroll in new quests when detected.</div></div>
+      <div class="toggle" data-key="autoAcceptEnabled" id="t-autoaccept"></div>
+    </div>
+    <div class="row">
+      <div><div class="label">Auto-claim Rewards</div><div class="desc">Automatically claim completed quest rewards.</div></div>
+      <div class="toggle" data-key="autoClaimEnabled" id="t-autoclaim"></div>
+    </div>
+    <div class="row">
+      <div><div class="label">Parallel Mode</div><div class="desc">Run multiple quests at the same time.</div></div>
+      <div class="toggle" data-key="sequentialMode" id="t-sequential" data-invert="1"></div>
+    </div>
+    <div class="row">
+      <div><div class="label">Human-like Behavior</div><div class="desc">Randomized delays & jitter to avoid detection.</div></div>
+      <div class="toggle" data-key="humanLikeEnabled" id="t-humanlike"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cooldown & Safety</h2>
+    <div class="row">
+      <div><div class="label">Claim Cooldown (seconds)</div><div class="desc">Wait between each reward claim.</div></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="range" id="cooldown" min="3" max="30" step="1" value="5">
+        <span class="value" id="cooldown-val">5s</span>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="label">Accept Delay (seconds)</div><div class="desc">Wait before accepting each new quest.</div></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="range" id="acceptdelay" min="1" max="10" step="1" value="2">
+        <span class="value" id="acceptdelay-val">2s</span>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="label">Jitter (ms)</div><div class="desc">Random extra delay added to every action.</div></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="range" id="jitter" min="100" max="1000" step="50" value="400">
+        <span class="value" id="jitter-val">400ms</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Notifications</h2>
+    <div class="row">
+      <div><div class="label">Quest Completed</div><div class="desc">Notify when a quest finishes.</div></div>
+      <div class="toggle" data-key="notifyCompleted" id="t-notifydone"></div>
+    </div>
+    <div class="row">
+      <div><div class="label">Captcha Detected</div><div class="desc">Notify when a captcha appears.</div></div>
+      <div class="toggle" data-key="notifyCaptcha" id="t-notifycaptcha"></div>
+    </div>
+  </div>
+
+  <button class="save" id="save">Save Settings</button>
+  <div class="status" id="status"></div>
+
+  <div class="footer">QUESTRO by lnmx · v<span id="ver"></span> · lnmx@lnmxapp.com</div>
+</div>
+
+<script>
+  const KEYS = ["autoAcceptEnabled","autoClaimEnabled","sequentialMode","humanLikeEnabled","notifyCompleted","notifyCaptcha","claimCooldownMs","acceptDelayMs","jitterMs"];
+  const defaults = { autoAcceptEnabled: true, autoClaimEnabled: false, sequentialMode: false, humanLikeEnabled: true, notifyCompleted: true, notifyCaptcha: true, claimCooldownMs: 5000, acceptDelayMs: 2000, jitterMs: 400 };
+
+  function load() {
+    chrome.storage.local.get(defaults, (s) => {
+      document.querySelectorAll(".toggle").forEach((t) => {
+        const key = t.dataset.key;
+        let val = s[key];
+        if (t.dataset.invert) val = !val;
+        t.classList.toggle("on", !!val);
+      });
+      const cd = document.getElementById("cooldown");
+      cd.value = (s.claimCooldownMs||5000)/1000;
+      document.getElementById("cooldown-val").textContent = cd.value + "s";
+      const ad = document.getElementById("acceptdelay");
+      ad.value = (s.acceptDelayMs||2000)/1000;
+      document.getElementById("acceptdelay-val").textContent = ad.value + "s";
+      const jt = document.getElementById("jitter");
+      jt.value = s.jitterMs || 400;
+      document.getElementById("jitter-val").textContent = jt.value + "ms";
+    });
+  }
+
+  document.querySelectorAll(".toggle").forEach((t) => {
+    t.addEventListener("click", () => t.classList.toggle("on"));
+  });
+  document.getElementById("cooldown").addEventListener("input", (e) => {
+    document.getElementById("cooldown-val").textContent = e.target.value + "s";
+  });
+  document.getElementById("acceptdelay").addEventListener("input", (e) => {
+    document.getElementById("acceptdelay-val").textContent = e.target.value + "s";
+  });
+  document.getElementById("jitter").addEventListener("input", (e) => {
+    document.getElementById("jitter-val").textContent = e.target.value + "ms";
+  });
+
+  document.getElementById("save").addEventListener("click", () => {
+    const out = {};
+    document.querySelectorAll(".toggle").forEach((t) => {
+      const key = t.dataset.key;
+      let val = t.classList.contains("on");
+      if (t.dataset.invert) val = !val;
+      out[key] = val;
+    });
+    out.claimCooldownMs = Number(document.getElementById("cooldown").value) * 1000;
+    out.acceptDelayMs = Number(document.getElementById("acceptdelay").value) * 1000;
+    out.jitterMs = Number(document.getElementById("jitter").value);
+    chrome.storage.local.set(out, () => {
+      const st = document.getElementById("status");
+      st.textContent = "✓ Settings saved";
+      setTimeout(() => st.textContent = "", 2500);
+    });
+  });
+
+  try { document.getElementById("ver").textContent = chrome.runtime.getManifest().version; } catch {}
+  load();
+</script>
+</body>
+</html>

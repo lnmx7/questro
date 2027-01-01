@@ -1,0 +1,11 @@
+QUESTRO
+Copyright © lnmx. All rights reserved.
+
+This extension and its source code are intended for authorized use only.
+No permission is granted to copy, redistribute, reverse engineer, deobfuscate,
+reconstruct, modify, patch, or create derivative versions of the obfuscated code
+without prior written authorization from the rights holder, except where
+applicable law expressly permits otherwise.
+
+This notice does not provide technical protection and cannot guarantee that
+the code will not be inspected, deobfuscated, or modified.
